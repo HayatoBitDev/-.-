@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дискография группы Полматери</title>
+    <style>
+        @font-face {
+            font-family: 'Bristol';
+            src: url('Bristol.otf') format('opentype');
+        }
+
+        body {
+            font-family: 'Bristol', sans-serif;
+            background: linear-gradient(
+                45deg,
+                #000000 0%,
+                #1D0900 100%
+            );
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            text-transform: uppercase;
+            padding: 20px;
+        }
+
+        .header-container {
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .header-container img {
+            width: 25%;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            max-width: 60%;
+            margin: 0 auto 30px;
+            line-height: 1.5;
+        }
+
+        .release-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .release-list li {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            font-size: 16px;
+            position: relative;
+            background-color: transparent;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .release-list li:hover,
+        .release-list li.playing {
+            background-color: #333;
+        }
+
+        .release-thumbnail {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .release-info {
+            flex-grow: 1;
+        }
+
+        .release-title {
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .release-artists {
+            color: #aaa;
+        }
+
+        .play-controller {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: transparent;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 2;
+            transition: background-color 0.3s;
+        }
+
+        .play-controller:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .play-icon {
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFF' d='M8 5v14l11-7z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+
+        .pause-icon {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='4' height='12' fill='%23FFF'/%3E%3Crect x='14' y='6' width='4' height='12' fill='%23FFF'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+
+        .playing .play-icon {
+            display: none;
+        }
+
+        .playing .pause-icon {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <img src="ПОЛМАТЕРИпнг.png" alt="Логотип группы Полматери">
+    </div>
+
+    <h2>Дискография группы Полматери</h2>
+
+    <section>
+        <h2>Альбомы</h2>
+        <ul class="release-list">
+            <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'Пластилин.mp3')">
+                <div class="release-thumbnail" style="background-image: url('Пластилин.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">Пластилин</div>
+                    <div class="release-artists">Год выпуска: 2019</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+            <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'ПДД1.mp3')">
+                <div class="release-thumbnail" style="background-image: url('ПДД1.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">ПДД. Ч.1</div>
+                    <div class="release-artists">Год выпуска: 2019</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'ничего личного.mp3')">
+                <div class="release-thumbnail" style="background-image: url('РЭПальбом.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">реп альбом делюкс</div>
+                    <div class="release-artists">Год выпуска: 2021</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'ПДД2.mp3')">
+                <div class="release-thumbnail" style="background-image: url('ПДД2.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">ПДД. Ч.2</div>
+                    <div class="release-artists">Год выпуска: 2022</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'POLMATERI_-_pasmurnyjj_den_76814875.mp3')">
+                <div class="release-thumbnail" style="background-image: url('НайдитеИвана.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">НАЙДИТЕ ИВАНА МАРГОЛДИНА</div>
+                    <div class="release-artists">Год выпуска: 2023</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'ПВПЭ.mp3')">
+                <div class="release-thumbnail" style="background-image: url('ПВПЭ.png');"></div>
+                <div class="release-info">
+                    <div class="release-title">Позорник в прямом эфире</div>
+                    <div class="release-artists">Год выпуска: 2024</div>
+                </div>
+                <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'Голод.mp3')">
+                <div class="release-thumbnail" style="background-image: url('Голод.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">Простая замечательная жизнь</div>
+                    <div class="release-artists">Год выпуска: 2025</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Синглы</h2>
+        <ul class="release-list">
+            <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'plm_-_Panki_ne_umeyut_lyubit_80767043.mp3')">
+                <div class="release-thumbnail" style="background-image: url('пнул.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">Панки не умеют любить</div>
+                    <div class="release-artists">Год выпуска: 2020</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+            <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'POLMATERI_-_psy_popadut_v_rajj_75075205.mp3')">
+                <div class="release-thumbnail" style="background-image: url('ппвр.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">Псы попадут в рай</div>
+                    <div class="release-artists">Год выпуска: 2022</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                        <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'POLMATERI_-_19_75624593.mp3')">
+                <div class="release-thumbnail" style="background-image: url('19.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">19</div>
+                    <div class="release-artists">Год выпуска: 2023</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                        <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'POLMATERI_-_polina_77305001.mp3')">
+                <div class="release-thumbnail" style="background-image: url('полина.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">полина</div>
+                    <div class="release-artists">Год выпуска: 2024</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                        <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'POLMATERI_-_doks_79628876.mp3')">
+                <div class="release-thumbnail" style="background-image: url('докс.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">докс</div>
+                    <div class="release-artists">Год выпуска: 2024</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                        <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'POLMATERI_-_BOV_79412085.mp3')">
+                <div class="release-thumbnail" style="background-image: url('БОВЬ.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">БОВЬ</div>
+                    <div class="release-artists">Год выпуска: 2025</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                        <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'plm_-_stvol_80283813.mp3')">
+                <div class="release-thumbnail" style="background-image: url('ствол.jpg');"></div>
+                <div class="release-info">
+                    <div class="release-title">ствол</div>
+                    <div class="release-artists">Год выпуска: 2025</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+                        <li class="release-item" onmouseenter="showControls(this)" onmouseleave="hideControls(this)" onclick="togglePlayback(this, 'враждебность.mp3')">
+                <div class="release-thumbnail" style="background-image: url('враждебность.png');"></div>
+                <div class="release-info">
+                    <div class="release-title">Враждебность</div>
+                    <div class="release-artists">Год выпуска: 2026</div>
+                </div>
+                <button class="play-controller"><span class="play-icon"></span><span class="pause-icon"></span></button>
+            </li>
+        </ul>
+    </section>
+
+    <script>
+        let currentTrack = null;
+        const audioPlayer = new Audio();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const controllers = document.querySelectorAll('.play-controller');
+            controllers.forEach(ctrl => ctrl.style.opacity = '0');
+        });
+
+        function showControls(element) {
+            if (!element.classList.contains('playing')) {
+                element.querySelector('.play-controller').style.opacity = '1';
+            }
+        }
+
+        function hideControls(element) {
+            if (!element.classList.contains('playing')) {
+                element.querySelector('.play-controller').style.opacity = '0';
+            }
+        }
+
+        function togglePlayback(trackElement, trackUrl) {
+            if (trackElement.classList.contains('playing')) {
+                stopPlayback(trackElement);
+            } else {
+                startPlayback(trackElement, trackUrl);
+            }
+        }
+
+        function startPlayback(trackElement, trackUrl) {
+            if (currentTrack) {
+                stopPlayback(currentTrack);
+            }
+            currentTrack = trackElement;
+            currentTrack.classList.add('playing');
+            audioPlayer.src = trackUrl;
+            audioPlayer.play();
+        }
+
+        function stopPlayback(trackElement) {
+            if (trackElement) {
+                trackElement.classList.remove('playing');
+            }
+            audioPlayer.pause();
+            audioPlayer.currentTime = '0';
+            currentTrack = null;
+        }
+    </script>
+</body>
+</html>
